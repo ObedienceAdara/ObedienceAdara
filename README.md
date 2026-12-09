@@ -1,188 +1,138 @@
 # Obedience Adara
 
-**Aerospace Engineering Student building toward Autonomous Systems through Reinforcement Learning, Control, AI/ML & Simulation.**
+**Aerospace Engineering undergraduate | Computational Engineering · Flight Dynamics · Autonomous Systems**
 
-[Portfolio](https://obedienceadara.vercel.app) · [RL Lab](https://obedienceadara.vercel.app/lab) · [LinkedIn](https://www.linkedin.com/in/obedience-adara) · [X](https://x.com/ObedienceAdara)
+I build and investigate computational tools for physical systems: mathematical models, numerical simulations, engineering analysis, and research prototypes for aerospace and autonomy.
 
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat-square\&logo=python\&logoColor=white)
-![NumPy](https://img.shields.io/badge/-NumPy-013243?style=flat-square\&logo=numpy\&logoColor=white)
-![SciPy](https://img.shields.io/badge/-SciPy-654FF0?style=flat-square\&logo=scipy\&logoColor=white)
-![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?style=flat-square\&logo=pytorch\&logoColor=white)
-![Gymnasium](https://img.shields.io/badge/-Gymnasium-0081A5?style=flat-square)
-![RocketPy](https://img.shields.io/badge/-RocketPy-111827?style=flat-square)
-![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square\&logo=docker\&logoColor=white)
-
-> I'm building the computational and engineering foundations for autonomous aerospace systems: model the physics, simulate the system, control it, learn from interaction, and verify the result.
+[Portfolio](https://obedienceadara.vercel.app) · [Engineering Work](https://obedienceadara.vercel.app/projects) · [Research](https://obedienceadara.vercel.app/research) · [Lab](https://obedienceadara.vercel.app/lab) · [CAD & Design](https://obedienceadara.vercel.app/cad) · [LinkedIn](https://linkedin.com/in/obedienceadara) · [X](https://x.com/ObedienceAdara)
 
 ---
 
-## Direction
+## Technical direction
 
-My long-term focus is **autonomous systems for aerospace**.
+My work sits at the intersection of:
 
-The common thread across my work is:
+- **Computational engineering** — scientific programming, numerical methods, mathematical modelling, data analysis, and reproducible computation.
+- **Flight dynamics and simulation** — nonlinear aircraft dynamics, rigid-body mechanics, mission analysis, numerical integration, and model verification.
+- **Control and autonomous systems** — feedback control, robotics simulation, UAV software-in-the-loop testing, and learning-based control research.
+- **Aerodynamics and scientific machine learning** — compressible-flow modelling, CFD workflows, PDEs, and physics-informed learning.
 
-`Model → Simulate → Control → Learn → Verify`
+The workflow connecting these areas is:
 
-I'm developing that foundation through four connected areas:
+**Model → Simulate → Control → Learn → Verify**
 
-- **Aerospace engineering** — flight dynamics, propulsion, aerodynamics, stability, mission design
-- **Simulation & control** — nonlinear dynamics, numerical methods, system modelling, verification
-- **Reinforcement learning** — decision-making, value functions, policy learning, reward design, deep RL
-- **AI/ML for engineering** — physics-informed learning, research implementation, intelligent engineering workflows
+I focus on making assumptions explicit, measuring behaviour, investigating discrepancies, and keeping the limits of each result visible.
 
-The goal is to progress from controlled learning environments toward increasingly realistic autonomous-system problems.
+## Selected engineering work
 
----
+These are the four projects currently presented as formal engineering case studies on my portfolio.
 
-## Current Work
+### 1. [Aircraft 6-DOF Flight Dynamics Simulator](https://github.com/ObedienceAdara/nonlinear-aircraft-flight-dynamics-simulator)
 
-### Reinforcement Learning
+A from-scratch Python implementation of a nonlinear, 13-state rigid-body aircraft model.
 
-**[RL Learning Log](https://github.com/ObedienceAdara/rl-learning-log)** · **[RL Lab ↗](https://obedienceadara.vercel.app/lab)**
+- Translational and rotational equations of motion.
+- Quaternion attitude propagation and body/NED transformations.
+- Aerodynamic force and moment build-up, propulsion, atmosphere, wind, and gust models.
+- RK4 integration, finite-rate actuators, numerical trim, local linearization, and modal analysis.
+- Diagnostic studies, automated tests, and a documented JSBSim comparison workflow.
 
-A public record of moving from first-principles reinforcement learning toward autonomous control.
+**Evidence boundary:** the aircraft is generic and uses representative model parameters. Software verification and reference comparisons do not establish aircraft-specific physical validation; no flight-test or wind-tunnel validation is claimed.
 
-Current progression:
+### 2. [Flight Dynamics Toolkit — FLIGHTv2 Reproduction](https://github.com/ObedienceAdara/flight-dynamics-toolkit)
 
-`Tabular RL → GridWorld → Deep RL → LunarLander → Continuous Control → Aerospace Autonomy`
+A modular, configuration-driven MATLAB/GNU Octave restructuring of Robert F. Stengel's FLIGHTv2 simulation.
 
-Recent work includes:
+- Replaces extensive global state with explicit components and data flow.
+- Uses JSON scenarios to separate flight conditions from execution.
+- Preserves the original model's documented numerical behaviour.
+- Compares original and refactored implementations using matched inputs, including documented trim and end-to-end trajectory cases.
 
-- Q-learning from scratch in discrete environments
-- CartPole experiments and evaluation
-- GridWorld planning and policy visualization
-- Deep RL with Lunar Lander
-- Public experiment logs, results, failures, and theory notes
+**Evidence boundary:** the work demonstrates numerical equivalence for the documented cases. It does not independently validate the underlying physical model.
 
-Longer term, I'm applying these foundations to **UAVs, robotics, and aerospace control systems**.
+### 3. [Apogee — Rocket Mission Simulation & Verification](https://github.com/ObedienceAdara/apogee_v)
 
-### Physics, Simulation & Engineering AI
+A RocketPy-based mission-analysis pipeline connecting environment checks, motor selection, stability assessment, six-degree-of-freedom Monte Carlo dispersion, recovery trade studies, and flight-readiness reporting.
 
-My aerospace and physics-oriented work explores how computational models and learning systems can work together:
+- Typed stage interfaces using Pydantic.
+- Seeded uncertainty inputs and parallel Monte Carlo runs.
+- Recovery-system Pareto analysis and confirmation runs.
+- Machine-readable results and generated technical reports.
 
-- Nonlinear aircraft flight dynamics and 6-DOF simulation
-- Rocket mission design, uncertainty analysis, and recovery trade studies
-- Physics-Informed Neural Networks for differential-equation problems
-- Research reproduction and translation of papers into working implementations
+**Evidence boundary:** the published demonstration uses synthetic motor and flight-log data. It is a simulation and analysis project, not a certified flight simulator, launch authorization system, or physically validated rocket.
 
----
+### 4. [Physics-Informed Neural Network](https://github.com/ObedienceAdara/pinn)
 
-## Featured Engineering Work
+A PyTorch implementation that extends a 1D heat-equation PINN into a reusable framework for multiple PDEs and problem configurations.
 
-### [Aircraft 6-DOF Flight Dynamics Simulator](https://github.com/ObedienceAdara/nonlinear-aircraft-flight-dynamics-simulator)
+- Reusable PDE, domain, and boundary-condition abstractions.
+- Uniform, Latin Hypercube, Sobol, and adaptive residual sampling.
+- Hard constraints, loss weighting, causal training, and Adam/L-BFGS optimization.
+- Heat, Poisson, and Burgers equation examples with reference-based error measurements.
 
-A from-scratch nonlinear rigid-body aircraft simulator built around:
-
-- **13-state** flight dynamics
-- Six-degree-of-freedom equations of motion
-- Quaternion attitude propagation
-- Aerodynamic force and moment buildup
-- Atmosphere, wind and reproducible turbulence modelling
-- RK4 numerical integration
-- Actuators, CSV/JSON outputs, engineering plots and verification tests
-
-The project is structured around explicit assumptions, reproducible simulations, and a clear distinction between verification and validation.
-
-### [Apogee](https://github.com/ObedienceAdara/apogee_v)
-
-A systems-engineering pipeline for rocket mission design and flight-readiness analysis.
-
-`Environment → Motor Selection → Stability → 6-DOF Monte Carlo → Recovery Trade Study → Flight-Data Comparison → Report`
-
-Current demo evidence includes **120 Monte Carlo runs**, **19 unit tests**, a **2200 m target apogee**, and a demonstrated **0.12% apogee error** under the project's stated assumptions.
-
-### [Flight Dynamics Toolkit](https://github.com/ObedienceAdara/flight-dynamics-toolkit)
-
-A full software-engineering refactor of Robert Stengel's FLIGHTv2.m six-degree-of-freedom flight simulator — class-based architecture, JSON config, test suite, quaternion renormalization, Dryden turbulence modeling, and variable-mass/fuel-burn dynamics.
-
-### [PINN](https://github.com/ObedienceAdara/pinn)
-
-A reusable PyTorch implementation of a standard Physics-Informed Neural Network for learning solutions to differential equations.
-
-The core example solves the **1D heat equation** and is benchmarked against an analytical solution, with additional example problems for thermal barriers, electronics cooling, and 1D viscous Burgers flow.
-
-### [RL Learning Log](https://github.com/ObedienceAdara/rl-learning-log)
-
-My public reinforcement-learning notebook in repository form: implementations, visualizations, experiments, mistakes, and measured results rather than only completed projects.
+The recorded results are configuration-specific experiments, not general claims that PINNs outperform conventional numerical methods.
 
 ---
 
-## Research & Systems Interests
+## Research in progress
 
-My strongest technical interests sit at the intersection of:
+These investigations are active work. Their status is reported as it stands rather than promoted as completed results.
 
-**Autonomous Systems**
+### [Communication-Aware, Simulation-Aided Safe Learning Control for Cooperative Autonomous Aerial Vehicles Under Model Uncertainty](https://obedienceadara.vercel.app/research/communication-aware-cooperative-flight)
 
-Reinforcement learning · autonomous flight · robotics · decision-making · intelligent control · simulation
+Research framing around cooperative aerial vehicles operating with uncertain dynamics and imperfect inter-agent communication. The planned work includes communication-delay and packet-loss models, conventional control baselines, learning-based coordination, explicit safety constraints, and controlled simulation studies.
 
-**Computational Engineering**
+**Current stage:** problem definition and methodology scoping.
 
-Flight dynamics · numerical methods · modelling · verification · uncertainty · physics-informed learning
+### [CFD-Informed Reinforcement Learning for Active Flow Separation Control over an Airfoil](https://obedienceadara.vercel.app/research/cfd-informed-rl-flow-separation)
 
-**AI/ML**
+An investigation using a NACA 0012 airfoil to study whether active flow control can delay separation while maintaining or improving aerodynamic efficiency.
 
-Deep learning · PyTorch · research implementation · AI-assisted engineering · learning-based control
+The current workflow connects FreeCAD geometry, Gmsh meshing, OpenFOAM Foundation 14, force-coefficient monitoring, and ParaView post-processing.
 
-I'm especially interested in systems where **physics, control, learning, and decision-making interact**.
+**Current stage:** the baseline CFD workflow has been exercised, but the first steady-state run did not establish convergence. Mesh-quality issues and unexpected force histories remain under investigation. No actuator or RL controller has yet been implemented.
 
----
+### [Autonomous Waypoint Tracking Using Proportional Feedback Control](https://obedienceadara.vercel.app/research/ros2-gazebo-differential-drive)
 
-## Plex Hedge
+A ROS 2 Jazzy and Gazebo investigation using a differential-drive robot to study waypoint tracking with proportional feedback control.
 
-**[Plex Hedge](https://github.com/plexhedge)**
-
-My commercial engineering track: building production AI automation and integration systems for businesses.
-
-It has given me practical experience with:
-
-- Workflow automation
-- API integrations
-- Agentic systems
-- Production AI systems
-
-This work is complementary to my core technical direction in aerospace and autonomous systems.
+**Current stage:** the ROS 2–Gazebo command and odometry path has been exercised. The waypoint controller, gain study, tracking metrics, and controller evaluation are still to be implemented.
 
 ---
 
-## How I Work
+## Lab and design records
 
-I learn by building and make the process visible.
+- **[Lab — Experiments & Simulation](https://obedienceadara.vercel.app/lab):** recorded tabular and deep reinforcement-learning exercises, plus a PX4/Gazebo software-in-the-loop session. The records retain weak results and open evaluation gaps rather than presenting demonstrations as validated controllers.
+- **[CAD & Design](https://obedienceadara.vercel.app/cad):** selected Formula-style race-car, turbofan-engine, and quadcopter UAV CAD studies. These records document geometry and design intent; they do not claim aerodynamic, structural, propulsion, manufacturing, or flight validation.
 
-**Learn → Build → Measure → Explain → Document → Iterate**
+The [RL learning log](https://github.com/ObedienceAdara/rl-learning-log) contains implementation notes and experiment artefacts.
 
-I care about more than making a model run. I try to make assumptions explicit, record measurements, examine failure modes, and understand where a result is trustworthy and where it is not.
+## Tools and methods
 
-My GitHub is intended to be evidence of what I can actually build, test, explain, and improve.
+**Scientific programming:** Python, NumPy, SciPy, PyTorch
 
----
+**Engineering computation:** MATLAB, GNU Octave, numerical integration, ODE/PDE methods, parameter studies, and data visualisation
 
-## Current Focus
+**Aerospace and simulation:** RocketPy, PX4 SITL, Gazebo, ROS 2 Jazzy
 
-- Reinforcement learning from first principles
-- Deep RL and learning-based control
-- Nonlinear simulation and system modelling
-- AI/ML for engineering problems
-- Building toward autonomous UAV and aerospace systems
+**Aerodynamics and visualisation:** OpenFOAM Foundation 14, Gmsh, ParaView
 
----
+These tools appear across projects at different levels of maturity; a tool's presence in my workflow is not a claim of professional-level mastery.
 
-## Engineering Principles
+## Engineering principles
 
-**Make assumptions visible.**
+- State the physical model, assumptions, units, frames, and operating conditions.
+- Make experiments repeatable through recorded configurations and inputs.
+- Test numerical behaviour and compare against suitable references.
+- Distinguish software correctness, numerical verification, and physical validation.
+- Preserve unresolved discrepancies and limitations instead of hiding them.
+- Prefer inspectable evidence over unsupported performance claims.
 
-**Measure the result.**
+## Contact
 
-**Study failure modes.**
+For technical discussion, research exchange, or engineering collaboration:
 
-**Separate verification from validation.**
-
-**Prefer reproducible evidence over impressive claims.**
-
----
-
-### Philosophy
-
-> **“Execution is the only argument.”**
-
-**Build the engineering foundation. Build real systems. Push toward autonomous aerospace.**
+- **Portfolio:** https://obedienceadara.vercel.app
+- **LinkedIn:** https://linkedin.com/in/obedienceadara
+- **X:** https://x.com/ObedienceAdara
+- **Email:** obedienceadara@gmail.com
